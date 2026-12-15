@@ -6,6 +6,7 @@ from utils import get_local_ip, check_ip_port
 from history import load_history
 from client import start_remote_session
 from updater import check_for_updates
+from explorer_gui import RemoteExplorerApp
 
 def launch_gui():
     root = tk.Tk()
@@ -58,6 +59,38 @@ def launch_gui():
         pady=4
     )
     connect_btn.pack(fill=tk.X, pady=(8, 0))
+
+    def on_open_explorer():
+        target = ip_entry.get().strip()
+        if not target:
+            messagebox.showwarning("Peringatan", "Masukkan IP target terlebih dahulu.")
+            return
+        RemoteExplorerApp(root, target)
+
+    btn_row = tk.Frame(input_frame)
+    btn_row.pack(fill=tk.X, pady=(8, 0))
+
+    connect_btn = tk.Button(
+        btn_row, 
+        text="▶ Mulai Remote Layar", 
+        command=lambda: on_connect(), 
+        bg="#2563eb", 
+        fg="white", 
+        font=("Helvetica", 10, "bold"), 
+        pady=4
+    )
+    connect_btn.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4))
+
+    explorer_btn = tk.Button(
+        btn_row, 
+        text="📁 Remote Explorer", 
+        command=on_open_explorer, 
+        bg="#059669", 
+        fg="white", 
+        font=("Helvetica", 10, "bold"), 
+        pady=4
+    )
+    explorer_btn.pack(side=tk.RIGHT, fill=tk.X, expand=True, padx=(4, 0))
 
     # Frame History
     history_frame = tk.LabelFrame(root, text=" Riwayat Perangkat Terakhir ", font=("Helvetica", 9, "bold"), padx=10, pady=8)

@@ -25,3 +25,4 @@ upload_release.py
 # File editor/IDE
 .vscode/
 .idea/
+patch.zip
